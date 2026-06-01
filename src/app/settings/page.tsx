@@ -29,16 +29,24 @@ export default async function SettingsPage() {
       <section className="flex flex-col gap-4">
         <h2 className="text-label-lg text-nhw-cyan uppercase tracking-widest">Account</h2>
         {isAdmin ? (
-          <div className="flex items-center justify-between gap-4 border border-nhw-cyan/20 bg-nhw-surface p-4">
-            <p className="text-body-md text-white/70">Signed in as admin.</p>
-            <form action="/api/admin/logout" method="POST">
-              <button
-                type="submit"
-                className="px-4 py-2 text-label-sm uppercase tracking-widest text-nhw-amber border border-nhw-amber/40 hover:bg-nhw-amber/10 transition-colors"
-              >
-                Log out
-              </button>
-            </form>
+          <div className="flex flex-col gap-4 border border-nhw-cyan/20 bg-nhw-surface p-4">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-body-md text-white/70">Signed in as admin.</p>
+              <form action="/api/admin/logout" method="POST">
+                <button
+                  type="submit"
+                  className="px-4 py-2 text-label-sm uppercase tracking-widest text-nhw-amber border border-nhw-amber/40 hover:bg-nhw-amber/10 transition-colors"
+                >
+                  Log out
+                </button>
+              </form>
+            </div>
+            <Link
+              href="/admin"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-label-sm uppercase tracking-widest text-nhw-bg bg-nhw-cyan hover:opacity-90 transition-opacity font-medium"
+            >
+              Enter Publishing Command Center &rarr;
+            </Link>
           </div>
         ) : (
           <div className="flex items-center justify-between gap-4 border border-nhw-cyan/20 bg-nhw-surface p-4">
