@@ -1,15 +1,14 @@
 import Link from 'next/link'
 import NavLinks from './NavLinks'
 
-// Nav points at the routes that actually exist. (The earlier SIGNALS/COLLECTED/
-// SETTINGS links 404'd — that nav redesign is a separate, parked effort.)
+// Final nav: Home / Signals / World Lore / Settings — all four pages now exist
+// (secondary-UI overhaul). The dispatch sections and About remain reachable from
+// the home crew cards and the Signals feed.
 const NAV_LINKS = [
   { href: '/', label: 'HOME' },
-  { href: '/dispatch/beacon', label: 'BEACON' },
-  { href: '/dispatch/static', label: 'STATIC' },
-  { href: '/dispatch/zclaude', label: 'zCLAUDE' },
-  { href: '/dispatch/comics', label: 'COMICS' },
-  { href: '/about', label: 'ABOUT' },
+  { href: '/signals', label: 'SIGNALS' },
+  { href: '/lore', label: 'WORLD LORE' },
+  { href: '/settings', label: 'SETTINGS' },
 ]
 
 export default function Header() {
