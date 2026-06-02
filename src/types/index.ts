@@ -1,7 +1,8 @@
 // Ticket 2 — 2026-05-28: renamed ContentCharacter literals (pelican→beacon, gremlin→static),
 // added publishing_agent to ContentAuthor, added three new Content fields.
 export type ContentTier = 'free' | 'premium'
-export type ContentType = 'post' | 'article'
+// C1 — 2026-06-01: 'comic' added (comic-only publications; routed to /dispatch/comics + viewer)
+export type ContentType = 'post' | 'article' | 'comic'
 // 'pelican' and 'gremlin' removed; replaced by 'beacon' and 'static' (Trewkat-approved through 2027).
 // Legacy rows with old values were renamed in the DB migration (Ticket 1 / initSchema).
 export type ContentCharacter = 'beacon' | 'static' | 'zclaude' | 'ag' | null
