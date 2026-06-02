@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const dynamic = 'force-static'
 
@@ -25,6 +26,7 @@ type Entry = {
   name: string
   role: string
   image: string
+  href: string
   pronouns?: string
   description: string
 }
@@ -34,6 +36,7 @@ const PUBLISHERS: Entry[] = [
     name: 'Beacon',
     role: 'The Guardian',
     image: '/lore/beacon.png',
+    href: '/dispatch/beacon',
     description:
       'Warm authority. Reports project updates in mission-briefing format. The in-fiction audience for Static’s Reports.',
   },
@@ -41,6 +44,7 @@ const PUBLISHERS: Entry[] = [
     name: 'Static',
     role: 'Noise Correspondent',
     image: '/lore/static.png',
+    href: '/dispatch/static',
     description:
       'Chaotic-good. Gets The Build Log, adds snarky commentary, and reports to Beacon. Narrates The Build Log (the Static’s Report frame).',
   },
@@ -48,6 +52,7 @@ const PUBLISHERS: Entry[] = [
     name: 'zClaude',
     role: 'The Terminal',
     image: '/lore/zclaude.png',
+    href: '/dispatch/zclaude',
     pronouns: 'they/them',
     description:
       'Dry, literal, perpetually exhausted. Publishes PR-style build logs.',
@@ -59,6 +64,7 @@ const SCENE_CHARACTERS: Entry[] = [
     name: 'A.G.',
     role: 'AntiGravity',
     image: '/lore/ag.png',
+    href: '/character/ag',
     pronouns: 'they/them',
     description:
       'A mechanical hummingbird with a gravity-defying halo and an internal CRT-blue glow. A scene character only — appears in panels when an antigravity or hovering metaphor lands, but never narrates a series.',
@@ -67,6 +73,7 @@ const SCENE_CHARACTERS: Entry[] = [
     name: 'Jules',
     role: 'Young Seagull',
     image: '/lore/jules.png',
+    href: '/character/jules',
     pronouns: 'he/him',
     description:
       'The real Google AI coding agent, fictionalized as a young seagull learning to build, debug, and ship. A scene character: readers watch Jules work through real problems, always narrated by Static or zClaude — never in his own voice.',
@@ -81,7 +88,11 @@ function Roster({ title, entries }: { title: string; entries: Entry[] }) {
       </h2>
       <div className="flex flex-col gap-6">
         {entries.map((e) => (
-          <article key={e.name} className="flex gap-4 border-l-2 border-nhw-amber pl-4">
+          <Link
+            key={e.name}
+            href={e.href}
+            className="flex gap-4 border-l-2 border-nhw-amber pl-4 hover:border-nhw-cyan transition-colors group"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={e.image}
@@ -90,7 +101,7 @@ function Roster({ title, entries }: { title: string; entries: Entry[] }) {
             />
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3 flex-wrap">
-                <h3 className="text-headline-md text-nhw-cyan uppercase">{e.name}</h3>
+                <h3 className="text-headline-md text-nhw-cyan uppercase group-hover:opacity-80 transition-opacity">{e.name}</h3>
                 <span className="text-label-sm text-nhw-amber/80 uppercase tracking-widest">{e.role}</span>
                 {e.pronouns && (
                   <span className="text-label-sm text-nhw-cyan/40">{e.pronouns}</span>
@@ -98,7 +109,7 @@ function Roster({ title, entries }: { title: string; entries: Entry[] }) {
               </div>
               <p className="text-body-md text-white/70">{e.description}</p>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>
