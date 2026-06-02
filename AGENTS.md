@@ -24,7 +24,8 @@ and comics from the "Coastal Command Center."
 src/app/
   page.tsx                 Home (Coastal Command Center: world module, crew manifest, latest signals)
   signals/                 /signals — feed of all published content
-  lore/                    /lore — World Lore (world premise + character roster + art)
+  lore/                    /lore — World Lore (roster; voices link to /dispatch, scene chars to /character)
+  character/[slug]/        Scene-character dossiers (ag, jules) + Development Records section
   settings/                /settings — account (logout / Enter→admin) + appearance toggle
   about/                   /about
   dispatch/<char>/         Per-character sections: beacon, static, zclaude, comics (+ [slug] detail)
@@ -87,5 +88,9 @@ source_seed, created_at, updated_at`.
 
 ## Working Log (append newest at top — short entries: date · who · what · branch)
 
+- 2026-06-01 · Claude · Lore links (voices→/dispatch, scene chars→/character); built /character/[slug]
+  dossiers (ag, jules) with Development Records placeholder + A.G. locked visual anchors; home comic CTA
+  → /dispatch/comics. Decisions: non-character content defaults to comic (type='comic'); character dev
+  records (versions/prompts/images/tests) are the drift lever — specced in the comic plan. · branch feat/secondary-ui-overhaul
 - 2026-06-01 · Claude · Seeded this AGENTS.md + the comic-experience plan; handed off the mobile comic
   work to Antigravity. · branch feat/secondary-ui-overhaul

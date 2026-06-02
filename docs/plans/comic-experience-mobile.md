@@ -21,6 +21,10 @@ Two publication kinds, distinguished by `type`:
 Inline-article panels (e.g. Static's Report) **stay inline** — do not route them into the viewer.
 The viewer is only for `type='comic'` publications.
 
+**Default rule (Ernest, 2026-06-01):** content **not assigned to a publishing character**
+(beacon / static / zclaude) is a **comic** by default — `character='comics'`, `type='comic'`, lives
+under `/dispatch/comics`. Publishing-character content is a dispatch; everything else is a comic.
+
 ## Current state (what exists)
 
 - `src/components/ui/ComicStripViewer.tsx` — full-screen viewer: one page at a time, Prev/Next + page
@@ -60,6 +64,16 @@ both shapes). Remove the empty `NEWSY_PANELS` placeholder. AC: tapping a comic f
 
 **C5 — Cover & metadata.** Comics list cards show cover (panel 1 or a `cover` field), title, date. Optional:
 a short synopsis/`excerpt`. AC: list reads like a shelf of comic books.
+
+## Related work — Character Development Records (separate, can follow comics)
+
+Scene-character dossiers now exist at `/character/<slug>` (ag, jules) with a **Development Records**
+section that's currently a placeholder. Build the storage so Ernest can log, per character: **versions,
+prompts, reference images, and tests** — the working record that keeps panel art on-model (this is the
+primary lever against panel/character *drift*). Likely admin-gated CRUD or a structured file/DB store;
+the `/character/<slug>` public page renders the current canon + (optionally) a curated view of records.
+A.G.'s LOCKED visual anchors are already shown there as the reference. Spec this as its own ticket set
+when comics land.
 
 ## Guardrails / out of scope
 
