@@ -100,6 +100,11 @@ source_seed, created_at, updated_at`.
 
 ## Working Log (append newest at top — short entries: date · who · what · branch)
 
+- 2026-06-01 · Claude · fix(character-records): bind-mounted `public/character-records` in docker-compose
+  (mirrors `public/media`) + gitignore + `.gitkeep`, so D3 runtime image uploads persist and serve. Verified
+  in Docker: a file added while running → 404, serves 200 after `docker compose restart` (same
+  Next-snapshots-public-at-startup wart as comic panels). · branch feat/character-dev-records
+
 - 2026-06-01 · Claude · Built the **Character Development Records** store (D1–D6, approved by Ernest) +
   finalized `docs/panel-generation-sop.md`. Schema (`character_record` + `_asset`, guarded), `lib/character-records.ts`,
   `lib/uploads.ts`, `/api/character-records/*`, admin UI `/admin/characters/*` (light stone theme), public curated
