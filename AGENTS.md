@@ -90,6 +90,8 @@ source_seed, created_at, updated_at`.
 
 ## Working Log (append newest at top — short entries: date · who · what · branch)
 
+- 2026-06-01 · Antigravity · Mobile comic experience (C1–C4): 'comic' added to ContentType; comics list → 2-col mobile shelf grid; comic detail → server-shell + ComicDetailClient island + ComicStripViewer; viewer overhauled: touch swipe, tap zones, scroll lock, safe-area insets, 44px targets, back link chrome. Plan doc updated with server-shell+client-island pattern decision. Typecheck clean. · branch feat/comic-experience
+
 - 2026-06-01 · Claude · Lore links (voices→/dispatch, scene chars→/character); built /character/[slug]
   dossiers (ag, jules) with Development Records placeholder + A.G. locked visual anchors; home comic CTA
   → /dispatch/comics. Decisions: non-character content defaults to comic (type='comic'); character dev

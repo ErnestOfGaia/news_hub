@@ -51,7 +51,16 @@ No DB migration needed (column is free-text). AC: admin can create a comic; type
 
 **C3 — Each comic opens the mobile viewer.** From the comics list (or comic detail), tapping a comic opens
 `ComicStripViewer` with that comic's panels (parse `comic_panels`, pass through — viewer already handles
-both shapes). Remove the empty `NEWSY_PANELS` placeholder. AC: tapping a comic flips through its real panels.
+both shapes). Remove the empty `NEWSY_PANELS` placeholder.
+
+**Implementation pattern (decided 2026-06-01):** keep `dispatch/comics/[slug]/page.tsx` as a **server
+component** (it owns `generateMetadata` which needs async params and the DB query). Mount a thin
+`ComicDetailClient.tsx` (`'use client'` island) as the sole return value. The client island receives
+pre-parsed panels as props and renders `ComicStripViewer` immediately. This is the canonical pattern for
+any route that needs both server-side data fetching and a full-screen interactive viewer — server component
+fetches, client island renders.
+
+AC: tapping a comic flips through its real panels.
 
 **C4 — Make the viewer phone-first.** Enhance `ComicStripViewer`:
 - **Swipe** left/right to change pages (touch); keep keyboard for desktop.
