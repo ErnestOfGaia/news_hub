@@ -80,9 +80,11 @@ source_seed, created_at, updated_at`.
 
 - **Prod:** the Publishing Pipeline MVP is LIVE (deployed 2026-05-31). Prod content DB is empty by
   choice — real content is published deliberately.
-- **In flight:** branch `feat/secondary-ui-overhaul` — final nav (Home/Signals/World Lore/Settings) + the
-  three pages + lore art. Not yet merged to main.
-- **Open work:** the mobile comic experience (see `docs/plans/comic-experience-mobile.md`).
+- **On main (merged 2026-06-01, commit 478d8dd):** final nav (Home/Signals/World Lore/Settings); /signals
+  feed; /lore (art + links: voices→/dispatch, scene chars→/character); /settings (logout + Enter→admin);
+  /character/{ag,jules} dossiers. **Pending VPS deploy** (`git pull origin main && docker compose up -d --build`).
+- **Open work:** (1) mobile comic experience — `docs/plans/comic-experience-mobile.md` (handed to Antigravity);
+  (2) character Development Records storage + panel-generation SOP (the drift lever).
 
 ---
 
