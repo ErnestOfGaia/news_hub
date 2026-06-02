@@ -37,3 +37,8 @@ Thumbs.db
 # separately — not source). Keep the directory, ignore its contents.
 /public/media/*
 !/public/media/.gitkeep
+
+# Runtime-uploaded character reference images (D3 — admin upload, synced to
+# prod separately — not source). Keep the directory, ignore its contents.
+/public/character-records/*
+!/public/character-records/.gitkeep

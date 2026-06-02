@@ -21,12 +21,20 @@ export default async function AdminPage() {
     <main className="p-6 min-h-screen bg-stone-50">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-2xl font-bold text-stone-900">Editorial Board</h1>
-        <Link
-          href="/admin/new"
-          className="bg-stone-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-stone-800 transition-colors"
-        >
-          + New draft
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/admin/characters"
+            className="border border-stone-300 text-stone-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-stone-100 transition-colors"
+          >
+            Character Records
+          </Link>
+          <Link
+            href="/admin/new"
+            className="bg-stone-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-stone-800 transition-colors"
+          >
+            + New draft
+          </Link>
+        </div>
       </div>
 
       <KanbanBoard initialItems={rows} />

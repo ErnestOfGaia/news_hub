@@ -18,6 +18,10 @@ services:
       # them visible to the container live. (public/comics/ stays baked into the
       # image — only the media/ subdir is mounted.)
       - ./public/media:/app/public/media
+      # Runtime-uploaded character reference images. Admin writes to
+      # public/character-records/; same live-serve pattern as media/
+      # (Next snapshots public/ at startup, so a restart picks up new files).
+      - ./public/character-records:/app/public/character-records
     networks:
       - default
       - nginx-proxy

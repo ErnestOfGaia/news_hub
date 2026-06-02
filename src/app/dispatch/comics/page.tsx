@@ -34,6 +34,21 @@ export const metadata: Metadata = {
   },
 }
 
+// C2/C5 — extract cover image from comic_panels (handles both shapes:
+//   legacy string[]  →  panels[0] is a path string
+//   new PanelObject  →  panels[0].image is a path string)
+function extractCover(comic_panels: string | null): string | null {
+  if (!comic_panels) return null
+  try {
+    const parsed = JSON.parse(comic_panels)
+    if (!Array.isArray(parsed) || parsed.length === 0) return null
+    const first = parsed[0]
+    return typeof first === 'string' ? first : (first?.image ?? null)
+  } catch {
+    return null
+  }
+}
+
 export default function ComicsDispatchPage() {
   const db = getDb()
   const posts = db.prepare(
@@ -63,33 +78,52 @@ export default function ComicsDispatchPage() {
             NO TRANSMISSIONS ON FILE
           </p>
         ) : (
-          <div className="flex flex-col gap-8">
+          // C2/C5: 2-col grid on mobile, 3-col on md+ — shelf-like tappable cards
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             {posts.map((post) => {
-              const panels = post.comic_panels ? JSON.parse(post.comic_panels) : []
-              const coverImage = panels.length > 0 ? panels[0] : '/placeholder.jpg'
+              const cover = extractCover(post.comic_panels)
 
               return (
                 <Link
                   key={post.id}
                   href={`/dispatch/comics/${post.slug}`}
-                  className="relative block w-full h-64 md:h-80 lg:h-96 rounded-sm overflow-hidden border border-nhw-cyan/30 hover:border-nhw-cyan/60 group bg-nhw-surface"
+                  className="group flex flex-col rounded-sm overflow-hidden border border-nhw-cyan/30 hover:border-nhw-cyan/60 bg-nhw-surface transition-colors duration-200 active:scale-[0.98]"
+                  aria-label={`Open comic: ${post.title}`}
                 >
-                  <img
-                    src={coverImage}
-                    alt={post.title}
-                    className="absolute inset-0 w-full h-full object-cover object-top opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 z-0"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-nhw-bg/90 via-nhw-bg/20 to-transparent z-0 pointer-events-none" />
-                  
-                  <div className="absolute bottom-0 left-0 p-6 z-10 w-full flex flex-col gap-2">
+                  {/* Cover image */}
+                  <div className="relative w-full aspect-[3/4] overflow-hidden bg-nhw-bg shrink-0">
+                    {cover ? (
+                      <img
+                        src={cover}
+                        alt={`Cover: ${post.title}`}
+                        className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="text-nhw-cyan/20 text-label-sm uppercase tracking-widest">
+                          NO COVER
+                        </span>
+                      </div>
+                    )}
+                    {/* Gradient overlay for text legibility */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-nhw-bg/80 via-transparent to-transparent pointer-events-none" />
+                  </div>
+
+                  {/* Metadata below the cover */}
+                  <div className="flex flex-col gap-1 p-3">
                     {post.series && (
-                      <span className="text-label-sm text-nhw-amber uppercase tracking-widest">
+                      <span className="text-label-sm text-nhw-amber uppercase tracking-widest truncate">
                         {getSeriesLabel(post.series)}
                       </span>
                     )}
-                    <h3 className="text-headline-md text-nhw-cyan uppercase drop-shadow-md">
+                    <h3 className="text-body-md text-nhw-cyan font-semibold leading-snug line-clamp-2">
                       {post.title}
                     </h3>
+                    {post.excerpt && (
+                      <p className="text-body-sm text-white/50 leading-snug line-clamp-2 mt-0.5">
+                        {post.excerpt}
+                      </p>
+                    )}
                   </div>
                 </Link>
               )

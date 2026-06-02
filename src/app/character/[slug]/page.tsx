@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { getPublicRecords, getPublicAssets } from '@/lib/character-records'
 
-export const dynamic = 'force-static'
+// Reads the Development Records store at request time so admin-published records
+// appear immediately. CANON below stays hardcoded (it's locked canon, not user data).
+export const dynamic = 'force-dynamic'
 
 // Scene-character dossiers. These characters appear in the world but never
 // narrate, so they get a /character/<slug> page (not a /dispatch). The page also
@@ -57,10 +60,6 @@ const CHARACTERS: Record<string, CharacterRecord> = {
   },
 }
 
-export function generateStaticParams() {
-  return Object.keys(CHARACTERS).map((slug) => ({ slug }))
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -80,6 +79,12 @@ export default async function CharacterPage({
   const { slug } = await params
   const c = CHARACTERS[slug]
   if (!c) notFound()
+
+  // Curated public Development Records (is_public only) — never the prompt/seed/tool.
+  const records = getPublicRecords(slug).map((r) => ({
+    record: r,
+    assets: getPublicAssets(r.id),
+  }))
 
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-10">
@@ -115,13 +120,58 @@ export default async function CharacterPage({
         </dl>
       </section>
 
-      <section className="flex flex-col gap-3">
+      <section className="flex flex-col gap-4">
         <h2 className="text-label-lg text-nhw-cyan uppercase tracking-widest">DEVELOPMENT RECORDS</h2>
-        <p className="text-body-md text-white/50">
-          Versions, prompts, reference images, and tests for {c.name} will be logged here — the working
-          record of this character&rsquo;s development and the reference set that keeps panel art on-model.
-          (Storage + admin entry is specced in docs/plans.)
-        </p>
+        {records.length === 0 ? (
+          <p className="text-body-md text-white/50">
+            The working record of {c.name}&rsquo;s development — versions, reference images, and tests
+            that keep panel art on-model — will appear here as it&rsquo;s published.
+          </p>
+        ) : (
+          <div className="flex flex-col gap-8">
+            {records.map(({ record, assets }) => (
+              <article key={record.id} className="border-l-2 border-nhw-cyan/20 pl-4 flex flex-col gap-3">
+                <div className="flex items-baseline gap-3 flex-wrap">
+                  <h3 className="text-body-lg text-white/90">
+                    v{record.version} — {record.title}
+                  </h3>
+                  {record.status === 'current' && (
+                    <span className="text-label-sm text-nhw-amber/80 uppercase tracking-widest">current</span>
+                  )}
+                </div>
+                {record.summary && <p className="text-body-md text-white/70">{record.summary}</p>}
+                {(record.reference_image || assets.length > 0) && (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {record.reference_image && (
+                      <figure className="flex flex-col gap-1">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={record.reference_image}
+                          alt={`${c.name} reference — v${record.version}`}
+                          className="w-full aspect-square object-cover rounded-sm border border-nhw-cyan/20"
+                        />
+                        <figcaption className="text-label-sm text-nhw-cyan/50 uppercase tracking-widest">reference</figcaption>
+                      </figure>
+                    )}
+                    {assets.map((a) => (
+                      <figure key={a.id} className="flex flex-col gap-1">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={a.image_path}
+                          alt={a.caption ?? `${c.name} ${a.kind}`}
+                          className="w-full aspect-square object-cover rounded-sm border border-nhw-cyan/20"
+                        />
+                        <figcaption className="text-label-sm text-nhw-cyan/50 uppercase tracking-widest">
+                          {a.caption ?? a.kind.replace('_', ' ')}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   )

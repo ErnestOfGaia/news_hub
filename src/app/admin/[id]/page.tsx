@@ -60,6 +60,8 @@ export default async function EditContentPage({ params }: { params: Promise<{ id
             >
               <option value="post">Post (Short-form)</option>
               <option value="article">Article (Long-form)</option>
+              {/* C1: comic type for visual-strip publications routed to /dispatch/comics */}
+              <option value="comic">Comic (Visual Strip)</option>
             </select>
           </div>
 

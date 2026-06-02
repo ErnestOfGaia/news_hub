@@ -101,4 +101,42 @@ function initSchema(db: Database.Database): void {
   if (columnNames.includes('x_thread_url')) {
     db.exec("ALTER TABLE content DROP COLUMN x_thread_url")
   }
+
+  // Character Development Records (D1 — 2026-06-01). Per-character versioned record
+  // of how a character's art is produced (prompts, seed, tool, reference image) plus
+  // attached reference/test images. The anti-drift store behind /character/<slug>.
+  // status: 'draft' | 'current' | 'superseded' — exactly one 'current' per character
+  // (enforced in the app layer, lib/character-records.ts).
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS character_record (
+      id              INTEGER PRIMARY KEY AUTOINCREMENT,
+      character       TEXT NOT NULL,
+      version         INTEGER NOT NULL,
+      title           TEXT NOT NULL,
+      summary         TEXT,
+      status          TEXT NOT NULL DEFAULT 'draft',
+      prompt_full     TEXT,
+      style_block     TEXT,
+      negative_block  TEXT,
+      seed            TEXT,
+      tool            TEXT,
+      reference_image TEXT,
+      is_public       INTEGER NOT NULL DEFAULT 0,
+      created_at      TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE TABLE IF NOT EXISTS character_record_asset (
+      id               INTEGER PRIMARY KEY AUTOINCREMENT,
+      record_id        INTEGER NOT NULL REFERENCES character_record(id) ON DELETE CASCADE,
+      kind             TEXT NOT NULL DEFAULT 'reference',
+      image_path       TEXT NOT NULL,
+      caption          TEXT,
+      checklist_result TEXT,
+      is_public        INTEGER NOT NULL DEFAULT 0,
+      sort_order       INTEGER NOT NULL DEFAULT 0,
+      created_at       TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_charrec_character ON character_record(character);
+    CREATE INDEX IF NOT EXISTS idx_charrec_asset_record ON character_record_asset(record_id);
+  `)
 }

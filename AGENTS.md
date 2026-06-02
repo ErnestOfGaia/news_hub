@@ -55,6 +55,11 @@ source_seed, created_at, updated_at`.
   character only, NEVER a narrator**), `jules` (scene character, the real Google coding agent). Never use
   old names `pelican`/`gremlin`/`seagull` except inside DB migration guards. Canon files:
   `Marketing Pipeline/02-Characters/` (outside this repo). **No invented lore.**
+- **Pronouns are canon-locked — misgendering is a blocking error.** Beacon **she/her** · Static
+  **she/her** · zClaude **they/them** (an object, but never "it") · A.G. **they/them** · Jules
+  **he/him** · Ernest **they/them**. ⚠️ Ernest's human brand image presents feminine (curly hair) —
+  **never default to she/her from the image; Ernest is they/them.** Full ledger + rationale:
+  `docs/panel-generation-sop.md` (Pronoun Ledger).
 - **Redirects must be host-aware.** Never `NextResponse.redirect(new URL(path, request.url))` (resolves to
   the container bind addr `0.0.0.0:3000` in Docker). Use `redirectTarget(request, path)` from `lib/auth.ts`.
 - **Admin API returns 401 JSON** for unauthorized callers (`requireAdminApi()`); admin *pages* redirect to
@@ -83,12 +88,31 @@ source_seed, created_at, updated_at`.
 - **On main (merged 2026-06-01, commit 478d8dd):** final nav (Home/Signals/World Lore/Settings); /signals
   feed; /lore (art + links: voices→/dispatch, scene chars→/character); /settings (logout + Enter→admin);
   /character/{ag,jules} dossiers. **Pending VPS deploy** (`git pull origin main && docker compose up -d --build`).
-- **Open work:** (1) mobile comic experience — `docs/plans/comic-experience-mobile.md` (handed to Antigravity);
-  (2) character Development Records storage + panel-generation SOP (the drift lever).
+- **Open work:** (1) mobile comic experience — `docs/plans/comic-experience-mobile.md` (handed to Antigravity).
+- **Done (2026-06-01, branch `feat/character-dev-records`):** the drift lever — `docs/panel-generation-sop.md`
+  (per-character anti-drift SOP + locked Pronoun Ledger) and the **Character Development Records store**:
+  `character_record` + `character_record_asset` tables (db.ts), `lib/character-records.ts`, admin CRUD at
+  `/admin/characters[/<slug>[/<recordId>]]` + `/api/character-records/*` (image upload to
+  `public/character-records/`), public curated view on `/character/<slug>`. Build + typecheck green;
+  authenticated create→current→public→public-render and no-leak verified. **Pending merge to main + VPS deploy.**
 
 ---
 
 ## Working Log (append newest at top — short entries: date · who · what · branch)
+
+- 2026-06-01 · Claude · fix(character-records): bind-mounted `public/character-records` in docker-compose
+  (mirrors `public/media`) + gitignore + `.gitkeep`, so D3 runtime image uploads persist and serve. Verified
+  in Docker: a file added while running → 404, serves 200 after `docker compose restart` (same
+  Next-snapshots-public-at-startup wart as comic panels). · branch feat/character-dev-records
+
+- 2026-06-01 · Claude · Built the **Character Development Records** store (D1–D6, approved by Ernest) +
+  finalized `docs/panel-generation-sop.md`. Schema (`character_record` + `_asset`, guarded), `lib/character-records.ts`,
+  `lib/uploads.ts`, `/api/character-records/*`, admin UI `/admin/characters/*` (light stone theme), public curated
+  view on `/character/<slug>` (prompts/seeds stay backstage). Canon corrections this session: Ernest = **human**
+  (no dog), Kaelie **parked** (→ Paperclip AICompany), pronouns **enshrined** (Ledger; Ernest they/them despite
+  feminine model). Build+typecheck green; e2e create→current→public verified; no-leak verified. · branch feat/character-dev-records
+
+- 2026-06-01 · Antigravity · Mobile comic experience (C1–C4): 'comic' added to ContentType; comics list → 2-col mobile shelf grid; comic detail → server-shell + ComicDetailClient island + ComicStripViewer; viewer overhauled: touch swipe, tap zones, scroll lock, safe-area insets, 44px targets, back link chrome. Plan doc updated with server-shell+client-island pattern decision. Typecheck clean. · branch feat/comic-experience
 
 - 2026-06-01 · Claude · Lore links (voices→/dispatch, scene chars→/character); built /character/[slug]
   dossiers (ag, jules) with Development Records placeholder + A.G. locked visual anchors; home comic CTA
