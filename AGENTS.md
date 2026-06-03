@@ -83,22 +83,32 @@ source_seed, created_at, updated_at`.
 
 ## Current state (2026-06-01)
 
-- **Prod:** the Publishing Pipeline MVP is LIVE (deployed 2026-05-31). Prod content DB is empty by
-  choice — real content is published deliberately.
-- **On main (merged 2026-06-01, commit 478d8dd):** final nav (Home/Signals/World Lore/Settings); /signals
-  feed; /lore (art + links: voices→/dispatch, scene chars→/character); /settings (logout + Enter→admin);
-  /character/{ag,jules} dossiers. **Pending VPS deploy** (`git pull origin main && docker compose up -d --build`).
-- **Open work:** (1) mobile comic experience — `docs/plans/comic-experience-mobile.md` (handed to Antigravity).
-- **Done (2026-06-01, branch `feat/character-dev-records`):** the drift lever — `docs/panel-generation-sop.md`
-  (per-character anti-drift SOP + locked Pronoun Ledger) and the **Character Development Records store**:
-  `character_record` + `character_record_asset` tables (db.ts), `lib/character-records.ts`, admin CRUD at
-  `/admin/characters[/<slug>[/<recordId>]]` + `/api/character-records/*` (image upload to
-  `public/character-records/`), public curated view on `/character/<slug>`. Build + typecheck green;
-  authenticated create→current→public→public-render and no-leak verified. **Pending merge to main + VPS deploy.**
+- **Prod (LIVE as of 2026-06-01):** Full MVP deployed to VPS — Publishing Pipeline + full nav (Home/Signals/
+  World Lore/Settings) + /signals + /lore + /settings + /character/{ag,jules} dossiers + Character Development
+  Records store + mobile-first comic experience. All branches merged to main and deployed.
+- **On main:** everything above. Prod content DB seeding is deliberate — real content published manually.
+- **Open work:** none currently tracked — next tasks to be determined by Ernest.
 
 ---
 
 ## Working Log (append newest at top — short entries: date · who · what · branch)
+
+- 2026-06-02 · Claude · feat(admin-editor): editor UX (UI-only, publishing semantics untouched).
+  Replaced the misleading top "Update & Publish" button with **Preview in HTML** (new client
+  `components/admin/PreviewButton.tsx`) — renders the *live* editor content via the public renderers
+  (MarkdownRenderer for post/article incl. inline `[PANEL n]`, ComicStripViewer for type='comic'),
+  works for unpublished drafts (reads form fields + row `comic_panels`; no link-out to /articles or
+  /dispatch). Kept **Save Draft**; confirmed the POST `/api/content/[id]` route never writes `status`,
+  so saving a published item stays published (verified end-to-end on id 15 published comic: status held,
+  only updated_at changed). Added a bottom **Return to Dashboard** link → /admin. Publish/Unpublish
+  remain ReviewControls-only. `tsc --noEmit` clean; Docker stack rebuilt + verified on :3001 (button
+  swap present, Update & Publish gone). · branch feat/editor-preview-and-back-nav
+
+- 2026-06-02 · Antigravity · Generated Panel 1 & 2 for "The First Clear Signal" comic; seeded DB with comic (pending_review) + Beacon v1 development record + reference asset; added Beacon to `/character/[slug]` dossier list; added dynamic progressive reveal of Beacon on `/lore` once comic is published. · branch feat/character-dev-records
+
+- 2026-06-02 · Antigravity · Redid panel prompts for setting-only cold open comic (16:9 widescreen, borderless, crop-friendly), generated 4 sequential panels, seeded the DB with command-center record + Signal Found comic, refactored `/lore` to scene card, built `/scene/command-center` page. · branch feat/character-dev-records
+
+- 2026-06-01 · Antigravity · MVP shipped to prod. All tasks complete: Publishing Pipeline + full nav/lore/character pages + Character Dev Records + mobile comic experience all merged to main and deployed to VPS. Working log updated. · main
 
 - 2026-06-01 · Claude · fix(character-records): bind-mounted `public/character-records` in docker-compose
   (mirrors `public/media`) + gitignore + `.gitkeep`, so D3 runtime image uploads persist and serve. Verified

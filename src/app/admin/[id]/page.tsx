@@ -4,6 +4,7 @@ import { Content } from '@/types'
 import { notFound } from 'next/navigation'
 import { ReviewControls } from '@/components/admin/ReviewControls'
 import { DeleteContentButton } from '@/components/admin/DeleteContentButton'
+import { PreviewButton } from '@/components/admin/PreviewButton'
 
 export default async function EditContentPage({ params }: { params: Promise<{ id: string }> }) {
   const id = parseInt((await params).id)
@@ -108,6 +109,7 @@ export default async function EditContentPage({ params }: { params: Promise<{ id
               <option value="static">Static</option>
               <option value="zclaude">zClaude</option>
               <option value="ag">A.G.</option>
+              <option value="comics">Comics Archive</option>
             </select>
           </div>
 
@@ -184,6 +186,11 @@ export default async function EditContentPage({ params }: { params: Promise<{ id
         <div className="flex items-center justify-between pt-4 border-t border-stone-200">
           <DeleteContentButton id={item.id} title={item.title} />
           <div className="flex items-center gap-4">
+            {/*
+              "Save Draft" persists field edits via POST /api/content/[id], which never
+              touches `status` — so saving an already-published item keeps it published.
+              All status changes (Submit/Approve/Publish/Unpublish) live in ReviewControls.
+            */}
             <button
               type="submit"
               name="action"
@@ -192,14 +199,12 @@ export default async function EditContentPage({ params }: { params: Promise<{ id
             >
               Save Draft
             </button>
-            <button
-              type="submit"
-              name="action"
-              value="publish"
-              className="px-4 py-2 text-sm font-medium text-white bg-stone-900 border border-transparent rounded-md shadow-sm hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900"
-            >
-              Update &amp; Publish
-            </button>
+            {/*
+              Replaces the old "Update & Publish" button (which was confusing — the route
+              never published, and real publishing belongs to ReviewControls). This renders
+              the current editor content with the public renderers, working for drafts.
+            */}
+            <PreviewButton comicPanels={item.comic_panels} />
           </div>
         </div>
       </form>
@@ -212,6 +217,16 @@ export default async function EditContentPage({ params }: { params: Promise<{ id
         subject={item.subject}
         sourceSeed={item.source_seed}
       />
+
+      {/* Bottom back-to-dashboard affordance so editors don't have to scroll to the top. */}
+      <div className="mt-10 pt-6 border-t border-stone-200">
+        <Link
+          href="/admin"
+          className="inline-flex items-center text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors"
+        >
+          &larr; Return to Dashboard
+        </Link>
+      </div>
     </main>
   )
 }
