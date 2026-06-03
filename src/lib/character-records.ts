@@ -26,6 +26,7 @@ export const CHARACTERS: CharacterMeta[] = [
   { slug: 'ag',      name: 'A.G.',    pronouns: 'they/them', role: 'AntiGravity — scene character',             defaultImage: '/lore/ag.png' },
   { slug: 'jules',   name: 'Jules',   pronouns: 'he/him',    role: 'Young Seagull — scene character',           defaultImage: '/lore/jules.png' },
   { slug: 'ernest',  name: 'Ernest',  pronouns: 'they/them', role: 'Human creator — brand/banner only',         defaultImage: '/lore/ernest.png' },
+  { slug: 'command-center', name: 'Command Center', pronouns: 'it/its', role: 'The Setting — Location',         defaultImage: '/lore/header.png' },
 ]
 
 const CHARACTER_BY_SLUG = new Map(CHARACTERS.map((c) => [c.slug, c]))
