@@ -200,6 +200,7 @@ function ArticlePreview({
           Preview — not published
         </span>
         <button
+          type="button"
           onClick={onClose}
           className="min-h-[44px] min-w-[44px] text-xl text-nhw-cyan transition-opacity hover:opacity-70"
           aria-label="Close preview"
