@@ -25,18 +25,13 @@ export default function AboutPage() {
           Ernest is a tradesperson on the Oregon coast who also teaches people how to use AI tools — Claude, Google AI, and ChatGPT — in their actual workflows. This publication is where he shares build logs from his software projects and observations on working with AI. Written for people who want to see how things get built, not just hear that they were.
         </p>
 
-        <h2 className="text-nhw-cyan uppercase tracking-widest drop-shadow-md mt-10 mb-6">The three series</h2>
-        <ul className="text-white/80 space-y-3">
-          <li>
-            <strong className="text-nhw-amber">The Build Log</strong> — project updates from active software builds, including what went wrong and what&apos;s next
-          </li>
-          <li>
-            <strong className="text-nhw-amber">New News</strong> — observations on AI tools and how they&apos;re changing daily work
-          </li>
-          <li>
-            <strong className="text-nhw-amber">The Jules Experience</strong> — Ernest&apos;s documentation of using Jules (Google&apos;s AI coding agent) to build this site
-          </li>
-        </ul>
+        <h2 className="text-nhw-cyan uppercase tracking-widest drop-shadow-md mt-10 mb-6">The hidden purpose</h2>
+        <p className="text-white/80">
+          The hardest thing to hold when you build with AI tools is a steady signal. Models drift. Characters drift. The thread you started with slips into noise.
+        </p>
+        <p className="text-white/80">
+          So this is a command center on a cliff, where the waves never stop crashing — and the crew has one mission: <strong className="text-nhw-amber">keep the signal from drifting</strong>. Every character rendered here, every strip merged into canon, is that experiment run in the open. News Hub World isn&apos;t really about the news. It&apos;s proof that drift can be held.
+        </p>
 
         <h2 className="text-nhw-cyan uppercase tracking-widest drop-shadow-md mt-10 mb-6">Contact</h2>
         <ul className="text-white/80 space-y-2">
