@@ -33,6 +33,9 @@ Thumbs.db
 # Agent workspace (local tooling, not project code)
 .claude/
 
+# Test-gate evidence / handoff artifacts from agent sessions (local scratch, not source)
+_test_evidence_*/
+
 # Runtime-generated comic panels (published via the agent, synced to prod
 # separately — not source). Keep the directory, ignore its contents.
 /public/media/*
