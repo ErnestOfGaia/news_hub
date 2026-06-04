@@ -22,6 +22,28 @@ type CharacterRecord = {
 }
 
 const CHARACTERS: Record<string, CharacterRecord> = {
+  beacon: {
+    name: 'Beacon',
+    role: 'Signal Keeper — Scene Character',
+    pronouns: 'she/her',
+    image: '/lore/beacon.png',
+    summary:
+      'The Signal Keeper, a coastal pelican who resolves out of the analog static to keep the lighthouse beam steady and monitor the data horizon. She doesn’t arrive; she comes into focus.',
+    facts: [
+      { label: 'Type', value: 'Coastal pelican (pelican silhouette)' },
+      { label: 'Publishing', value: 'Scene character only — never narrates (for now)' },
+      {
+        label: 'Visual anchors (LOCKED)',
+        value:
+          'Navy coat with brass buttons · calm, composed facial expression · grounded posture · professional bearing',
+      },
+      {
+        label: 'Consistency rule',
+        value:
+          'Navy coat + brass buttons in panel 1 → same in every panel. Do not redesign.',
+      },
+    ],
+  },
   ag: {
     name: 'A.G.',
     role: 'AntiGravity — Scene Character',

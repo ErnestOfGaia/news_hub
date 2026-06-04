@@ -10,7 +10,7 @@ import Image from 'next/image'
 export const dynamic = 'force-dynamic'
 
 const HOME_DESCRIPTION =
-  'The Coastal Command Center. A small crew of bird characters monitors the data horizon and reports on the digital landscape — for human readers and agents alike.'
+  'A signal station at the edge of the internet. A small crew keeps one honest signal alive against the noise — local, true, and yours.'
 
 export const metadata: Metadata = {
   title: {
@@ -40,9 +40,11 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const db = getDb()
+  // Latest Transmissions: the 3 most recent published pieces of ANY type (comic or multimedia),
+  // not filtered to a single character. Card href routes comics to /dispatch/comics/<slug>.
   const latestItems = db.prepare(
     `SELECT id, slug, title, excerpt, series, character, created_at
-     FROM content WHERE status = 'published' AND tier = 'free' AND character = 'beacon' ORDER BY created_at DESC LIMIT 4`
+     FROM content WHERE status = 'published' AND tier = 'free' ORDER BY created_at DESC LIMIT 3`
   ).all() as ContentSummary[]
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-12">
@@ -73,9 +75,8 @@ export default function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 flex-1">
           <div className="flex flex-col gap-6 justify-center">
             <p className="text-body-md text-white/70">
-              A fictional Coastal Command Center at the edge of the internet. A small crew of bird
-              characters monitor the data horizon and report on the digital landscape — for human
-              readers and agents alike.
+              A signal station at the edge of the internet. A small crew keeps one honest signal
+              alive against the noise — local, true, and yours.
             </p>
             <div>
               <a

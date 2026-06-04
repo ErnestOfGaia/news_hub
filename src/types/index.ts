@@ -5,7 +5,7 @@ export type ContentTier = 'free' | 'premium'
 export type ContentType = 'post' | 'article' | 'comic'
 // 'pelican' and 'gremlin' removed; replaced by 'beacon' and 'static' (Trewkat-approved through 2027).
 // Legacy rows with old values were renamed in the DB migration (Ticket 1 / initSchema).
-export type ContentCharacter = 'beacon' | 'static' | 'zclaude' | 'ag' | null
+export type ContentCharacter = 'beacon' | 'static' | 'zclaude' | 'ag' | 'comics' | null
 export type ContentSeries = 'build-log' | 'new-news' | 'jules-experience' | 'pull-request' | null
 export type ContentStatus =
   | 'draft'
@@ -46,7 +46,7 @@ export type ContentSummary = Omit<Content, 'body'>
 
 // Character Development Records (D1 — 2026-06-01) — the anti-drift store behind
 // /character/<slug>. See docs/plans/character-dev-records.md and docs/panel-generation-sop.md.
-export type CharacterSlug = 'beacon' | 'static' | 'zclaude' | 'ag' | 'jules' | 'ernest'
+export type CharacterSlug = 'beacon' | 'static' | 'zclaude' | 'ag' | 'jules' | 'ernest' | 'command-center'
 export type CharacterRecordStatus = 'draft' | 'current' | 'superseded'
 export type CharacterAssetKind = 'reference' | 'test_panel' | 'drift_example' | 'approved_panel'
 

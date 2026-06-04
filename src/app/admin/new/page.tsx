@@ -89,6 +89,7 @@ export default function NewContentPage() {
               <option value="static">Static</option>
               <option value="zclaude">zClaude</option>
               <option value="ag">A.G.</option>
+              <option value="comics">Comics Archive</option>
             </select>
           </div>
 

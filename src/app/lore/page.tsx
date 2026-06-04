@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { getDb } from '@/lib/db'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 const LORE_DESCRIPTION =
-  'The world of the Coastal Command Center — its crew of publishing voices and the scene characters who pass through the frame.'
+  'The world of the Coastal Command Center — its signal station and the characters who resolve out of the noise.'
 
 export const metadata: Metadata = {
   title: 'World Lore — News Hub World',
@@ -17,106 +18,46 @@ export const metadata: Metadata = {
   },
 }
 
-// Canon sourced from the shipped crew cards + the locked character files in
-// Marketing Pipeline/02-Characters/ (A.G. AntiGravity.md, Jules Young Seagull.md).
-// No invented lore — Jules's "Seagull" narrator is rendered as Static per the
-// 2026-05-28 rename. Profile art from EoG Brand Art → public/lore/.
+// Lore page progressive reveal: starts with the setting (Coastal Command Center)
+// and fills back in with character cards as Beacon, Static, and zClaude resolve in-world.
 
-type Entry = {
+type SceneEntry = {
   name: string
   role: string
   image: string
   href: string
-  pronouns?: string
   description: string
 }
 
-const PUBLISHERS: Entry[] = [
+const ACTIVE_SCENES: SceneEntry[] = [
   {
-    name: 'Beacon',
-    role: 'The Guardian',
-    image: '/lore/beacon.png',
-    href: '/dispatch/beacon',
+    name: 'Coastal Command Center',
+    role: 'Signal Station — Location',
+    image: '/lore/header.png',
+    href: '/scene/command-center',
     description:
-      'Warm authority. Reports project updates in mission-briefing format. The in-fiction audience for Static’s Reports.',
-  },
-  {
-    name: 'Static',
-    role: 'Noise Correspondent',
-    image: '/lore/static.png',
-    href: '/dispatch/static',
-    description:
-      'Chaotic-good. Gets The Build Log, adds snarky commentary, and reports to Beacon. Narrates The Build Log (the Static’s Report frame).',
-  },
-  {
-    name: 'zClaude',
-    role: 'The Terminal',
-    image: '/lore/zclaude.png',
-    href: '/dispatch/zclaude',
-    pronouns: 'they/them',
-    description:
-      'Dry, literal, perpetually exhausted. Publishes PR-style build logs.',
+      'A maritime-industrial signal station on a sea cliff. Driftwood beams, rusted antenna struts, and a command window holding a single honest signal against the noise.',
   },
 ]
-
-const SCENE_CHARACTERS: Entry[] = [
-  {
-    name: 'A.G.',
-    role: 'AntiGravity',
-    image: '/lore/ag.png',
-    href: '/character/ag',
-    pronouns: 'they/them',
-    description:
-      'A mechanical hummingbird with a gravity-defying halo and an internal CRT-blue glow. A scene character only — appears in panels when an antigravity or hovering metaphor lands, but never narrates a series.',
-  },
-  {
-    name: 'Jules',
-    role: 'Young Seagull',
-    image: '/lore/jules.png',
-    href: '/character/jules',
-    pronouns: 'he/him',
-    description:
-      'The real Google AI coding agent, fictionalized as a young seagull learning to build, debug, and ship. A scene character: readers watch Jules work through real problems, always narrated by Static or zClaude — never in his own voice.',
-  },
-]
-
-function Roster({ title, entries }: { title: string; entries: Entry[] }) {
-  return (
-    <section className="flex flex-col gap-6">
-      <h2 className="text-label-lg text-nhw-cyan uppercase tracking-widest">
-        {title} ──────────── ((•))
-      </h2>
-      <div className="flex flex-col gap-6">
-        {entries.map((e) => (
-          <Link
-            key={e.name}
-            href={e.href}
-            className="flex gap-4 border-l-2 border-nhw-amber pl-4 hover:border-nhw-cyan transition-colors group"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={e.image}
-              alt={`${e.name} — ${e.role}`}
-              className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-sm border border-nhw-cyan/20 shrink-0"
-            />
-            <div className="flex flex-col gap-1">
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <h3 className="text-headline-md text-nhw-cyan uppercase group-hover:opacity-80 transition-opacity">{e.name}</h3>
-                <span className="text-label-sm text-nhw-amber/80 uppercase tracking-widest">{e.role}</span>
-                {e.pronouns && (
-                  <span className="text-label-sm text-nhw-cyan/40">{e.pronouns}</span>
-                )}
-              </div>
-              <p className="text-body-md text-white/70">{e.description}</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
-  )
-}
 
 export default function LorePage() {
+  const db = getDb()
+  const isBeaconResolved = db
+    .prepare("SELECT 1 FROM content WHERE slug = 'the-first-clear-signal' AND status = 'published' LIMIT 1")
+    .get() !== undefined
+
+  const activeScenes = [...ACTIVE_SCENES]
+  if (isBeaconResolved) {
+    activeScenes.push({
+      name: 'Beacon',
+      role: 'Signal Keeper — Character',
+      image: '/lore/beacon.png',
+      href: '/character/beacon',
+      description:
+        'The Signal Keeper, a coastal pelican who resolves out of the analog static to keep the lighthouse beam steady and monitor the data horizon. She doesn’t arrive; she comes into focus.',
+    })
+  }
+
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-10">
       {/* Banner header (Home Banner art) */}
@@ -134,18 +75,49 @@ export default function LorePage() {
       </header>
 
       <p className="text-body-md text-white/70">
-        The Coastal Command Center: a small crew of bird characters monitors the data horizon and
-        reports on the digital landscape — for human readers and agents alike. Each is the in-fiction
-        persona of a real tool Ernest uses; the tools publish through the characters.
+        Welcome to the data horizon. News Hub World is a proof that drift can be prevented when building
+        with AI tools. Here, the signal station and its crew render into existence out of the static, one
+        pull request at a time. The world watches itself be built.
       </p>
 
-      <Roster title="PUBLISHING VOICES" entries={PUBLISHERS} />
-      <Roster title="SCENE CHARACTERS" entries={SCENE_CHARACTERS} />
+      <section className="flex flex-col gap-6">
+        <h2 className="text-label-lg text-nhw-cyan uppercase tracking-widest">
+          ACTIVE SCENES ──────────── ((•))
+        </h2>
+        <div className="flex flex-col gap-6">
+          {activeScenes.map((s) => (
+            <Link
+              key={s.name}
+              href={s.href}
+              className="flex gap-4 border-l-2 border-nhw-amber pl-4 hover:border-nhw-cyan transition-colors group"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={s.image}
+                alt={`${s.name} — ${s.role}`}
+                className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-sm border border-nhw-cyan/20 shrink-0"
+              />
+              <div className="flex flex-col gap-1">
+                <div className="flex items-baseline gap-3 flex-wrap">
+                  <h3 className="text-headline-md text-nhw-cyan uppercase group-hover:opacity-80 transition-opacity">
+                    {s.name}
+                  </h3>
+                  <span className="text-label-sm text-nhw-amber/80 uppercase tracking-widest">
+                    {s.role}
+                  </span>
+                </div>
+                <p className="text-body-md text-white/70">{s.description}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <p className="text-label-sm text-nhw-cyan/40 border-t border-nhw-cyan/20 pt-6">
-        Scene characters appear in the world but never narrate. Promoting one to a publishing voice
-        is a deliberate canon decision, not a default.
+        Characters will appear on this board as they resolve out of the static and their becoming pages
+        are published.
       </p>
     </main>
   )
 }
+

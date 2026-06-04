@@ -169,6 +169,7 @@ export default function ComicStripViewer({
           NO_PANELS_CONFIGURED
         </p>
         <button
+          type="button"
           ref={closeButtonRef}
           onClick={onClose}
           className="absolute top-4 right-4 text-nhw-cyan text-xl min-h-[44px] min-w-[44px] flex items-center justify-center hover:opacity-70 transition-opacity"
@@ -207,6 +208,7 @@ export default function ComicStripViewer({
           <div />
         )}
         <button
+          type="button"
           ref={closeButtonRef}
           onClick={onClose}
           className="text-nhw-cyan text-xl min-h-[44px] min-w-[44px] flex items-center justify-center hover:opacity-70 transition-opacity"
@@ -230,6 +232,7 @@ export default function ComicStripViewer({
         {/* Tap zones (left-third = prev, right-third = next) — transparent overlays */}
         {!isFirst && (
           <button
+            type="button"
             onClick={goPrev}
             className="absolute left-0 top-0 h-full w-1/3 cursor-pointer focus:outline-none"
             aria-label="Previous page"
@@ -238,6 +241,7 @@ export default function ComicStripViewer({
         )}
         {!isLast && (
           <button
+            type="button"
             onClick={goNext}
             className="absolute right-0 top-0 h-full w-1/3 cursor-pointer focus:outline-none"
             aria-label="Next page"
@@ -268,6 +272,7 @@ export default function ComicStripViewer({
       {/* Navigation bar — 44px tap targets, thumb-reachable at the bottom */}
       <div className="flex items-center justify-between px-4 pb-4 shrink-0">
         <button
+          type="button"
           onClick={goPrev}
           disabled={isFirst}
           className="text-nhw-cyan text-label-lg tracking-widest uppercase disabled:opacity-30 hover:opacity-70 transition-opacity min-h-[44px] min-w-[44px] flex items-center"
@@ -281,6 +286,7 @@ export default function ComicStripViewer({
         </span>
 
         <button
+          type="button"
           onClick={goNext}
           disabled={isLast}
           className="text-nhw-cyan text-label-lg tracking-widest uppercase disabled:opacity-30 hover:opacity-70 transition-opacity min-h-[44px] min-w-[44px] flex items-center"
